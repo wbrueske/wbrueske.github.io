@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg-secondary: hsl(188, 15%, 12%);
+  --color-bg-secondary-highlight: hsl(188, 15%, 25%);
+
+  --color-bg-primary: hsl(188, 16%, 6%);
+  --color-bg-primary-highlight: hsl(188, 16%, 15%);
+
+  --color-text-color: hsl(188, 15%, 97%);
+  --color-text-inactive: hsla(188, 15%, 35%, 0.5);
+
+  --color-primary: hsl(188, 76%, 20%);
+  --color-primary-highlight: hsl(188, 75%, 40%);
+
+  --color-primary-load: hsla(188, 76%, 20%, 0.5);
+
+  --color-link-highlight: hsl(188, 100%, 70%);
+}
+
+:root {
+  --primary-gradient: linear-gradient(
+    0deg,
+    hsl(188, 76%, 20%) 0%,
+    hsl(188, 76%, 25%) 100%
+  );
+  /* --welcome-gradient: linear-gradient(120deg, rgba(12,17,17,1) 0%, rgba(12,79,89,.5) 100%); */
+  --welcome-gradient: radial-gradient(
+    circle at 100% 100%,
+    rgba(12, 79, 89, 0.5) 0%,
+    rgba(12, 17, 17, 1) 100%
+  );
+}
+
+html {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-color);
+  font-family: 'Exo 2', sans-serif;
+}
+
+.gradient-primary {
+  background-image: var(--primary-gradient);
+}
+
+.gradient-welcome {
+  background-image: var(--welcome-gradient);
+}
+
+.sidebar-scroll {
+  scrollbar-color: var(--color-primary) var(--color-bg-primary);
+  scrollbar-width: thin;
+  overflow-y: scroll;
+  direction: rtl;
+
+  > * {
+    direction: ltr;
+  }
+}
+
+.pulser {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-60%, -50%);
+  transform-origin: center center;
+  width: 5rem;
+  height: 5rem;
+  box-shadow: 0 0 1rem 0.5rem var(--color-primary-highlight) inset;
+  border-radius: 50%;
+  animation: pulser 5s infinite;
+  pointer-events: none;
+}
+
+@keyframes pulser {
+  0% {
+    transform: translate(-60%, -50%) scale(0);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(-60%, -50%) scale(1);
+    opacity: 0;
+  }
+  26% {
+    transform: translate(-60%, -50%) scale(0);
+  }
+  75% {
+    transform: translate(-60%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-60%, -50%) scale(1);
+    opacity: 0;
+  }
+}
